@@ -45,3 +45,6 @@ for(let k=i+1;k<pts.length;k++){const q=pts[k],d=Math.hypot(p.x-q.x,p.y-q.y);if(
 const d=Math.hypot(p.x-m.x,p.y-m.y);if(d<190)line(p,m,1-d/190);g.fillStyle='#2589FF';dot(p.x,p.y,2.5)});if(!still)requestAnimationFrame(draw)}
 $('#home').onpointermove=e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top};$('#home').onpointerleave=()=>m.x=-999;
 addEventListener('resize',()=>{size();if(still)draw()});size();draw();
+
+// A button appears once its certificate image is in the img folder
+document.querySelectorAll('.proof').forEach(b=>{const i=new Image();i.onload=()=>b.hidden=false;i.src=b.dataset.img;b.onclick=()=>open_([[b.dataset.img,b.dataset.name]],0)});
